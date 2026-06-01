@@ -1,0 +1,42 @@
+{
+  "roles": {
+    "viewer": {
+      "canCreate": false,
+      "canUpdate": false,
+      "canDelete": false,
+      "label": "Viewer"
+    },
+    "editor": {
+      "canCreate": true,
+      "canUpdate": true,
+      "canDelete": true,
+      "label": "Editor"
+    },
+    "admin": {
+      "canCreate": true,
+      "canUpdate": true,
+      "canDelete": true,
+      "label": "Admin"
+    }
+  },
+  "fileSheetPolicies": [
+    {
+      "file": "FINAL-MASTER-PLAN.xlsx",
+      "sheet": "*",
+      "roles": {
+        "editor": {
+          "canDelete": false
+        }
+      }
+    },
+    {
+      "file": "Overall-Monthly-Workplan.xlsx",
+      "sheet": "Overall-Workplan-June-2026",
+      "roles": {
+        "editor": {
+          "canDelete": false
+        }
+      }
+    }
+  ]
+}

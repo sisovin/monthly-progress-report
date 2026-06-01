@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RACHA Home Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="absolute inset-0 -z-10 overflow-hidden">
+        <div class="absolute left-0 top-0 h-72 w-72 rounded-full bg-brand-600/25 blur-3xl"></div>
+        <div class="absolute right-0 top-48 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl"></div>
+    </div>
+
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 text-lg font-bold text-white shadow-glow">R</div>
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-brand-200">RACHA Platform</p>
+                    <h1 class="text-base font-semibold text-white sm:text-lg">Home Dashboard</h1>
+                </div>
+            </div>
+
+            <button id="mobile-menu-toggle" class="inline-flex items-center rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-medium text-slate-200 lg:hidden" type="button" aria-expanded="false" aria-controls="primary-nav">
+                Menu
+            </button>
+
+            <nav id="primary-nav" class="hidden lg:block">
+                <ul class="flex items-center gap-2 text-sm">
+                    <li><a href="#" data-nav-target="master-plan" class="inline-flex rounded-xl px-4 py-2 font-medium text-white transition hover:bg-white/10">Master Plan</a></li>
+                    <li><a href="#" class="inline-flex rounded-xl px-4 py-2 font-medium text-white transition hover:bg-white/10">Budgeting</a></li>
+                    <li class="relative" id="reports-dropdown-wrap">
+                        <button id="reports-dropdown-toggle" class="inline-flex items-center gap-2 rounded-xl px-4 py-2 font-medium text-white transition hover:bg-white/10" type="button" aria-expanded="false" aria-controls="reports-submenu">
+                            Reports
+                            <span class="text-xs">▾</span>
+                        </button>
+                        <div id="reports-submenu" class="absolute right-0 top-12 hidden w-64 rounded-2xl border border-white/10 bg-slate-900/95 p-2 shadow-2xl backdrop-blur">
+                            <a href="#" class="block rounded-xl px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10">PC Monthly Report</a>
+                            <a href="#" class="mt-1 block rounded-xl px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10">ODM Monthly Report</a>
+                            <a href="#" class="mt-1 block rounded-xl px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10">Overall Monthly Report</a>
+                            <a href="#" class="mt-1 block rounded-xl px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10">Bi-Monthly Report</a>
+                            <a href="#" class="mt-1 block rounded-xl px-3 py-2 text-sm text-slate-200 transition hover:bg-white/10">Donor Report</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <nav id="mobile-nav" class="mx-auto hidden max-w-7xl px-4 pb-4 sm:px-6 lg:hidden lg:px-8">
+            <div class="space-y-2 rounded-2xl border border-white/10 bg-slate-900/70 p-3">
+                <a href="#" data-nav-target="master-plan" class="block rounded-xl px-3 py-2 text-sm font-medium text-slate-100 hover:bg-white/10">Master Plan</a>
+                <a href="#" class="block rounded-xl px-3 py-2 text-sm font-medium text-slate-100 hover:bg-white/10">Budgeting</a>
+                <details class="rounded-xl bg-white/[0.04] p-2">
+                    <summary class="cursor-pointer list-none rounded-lg px-2 py-1 text-sm font-medium text-slate-100">Reports</summary>
+                    <div class="mt-2 space-y-1 pl-2">
+                        <a href="#" class="block rounded-lg px-2 py-1 text-sm text-slate-300 hover:bg-white/10">PC Monthly Report</a>
+                        <a href="#" class="block rounded-lg px-2 py-1 text-sm text-slate-300 hover:bg-white/10">ODM Monthly Report</a>
+                        <a href="#" class="block rounded-lg px-2 py-1 text-sm text-slate-300 hover:bg-white/10">Overall Monthly Report</a>
+                        <a href="#" class="block rounded-lg px-2 py-1 text-sm text-slate-300 hover:bg-white/10">Bi-Monthly Report</a>
+                        <a href="#" class="block rounded-lg px-2 py-1 text-sm text-slate-300 hover:bg-white/10">Donor Report</a>
+                    </div>
+                </details>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <section class="mb-6 overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-glow backdrop-blur">
+            <div class="grid gap-8 p-6 lg:grid-cols-[1.4fr_1fr] lg:p-10">
+                <div>
+                    <span class="inline-flex items-center rounded-full border border-brand-500/40 bg-brand-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand-100">
+                        Program intelligence center
+                    </span>
+                    <h2 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                        Comprehensive RACHA & Donor Performance Dashboard
+                    </h2>
+                        <p class="mt-4 max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
+                        Monitor monthly delivery across outputs, activities, ODM progress, and donor reporting in one mobile-ready workspace. Move from live performance signals to follow-up actions and export-ready reporting without leaving the dashboard.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-3 text-xs text-slate-300 sm:text-sm">
+                        <span class="rounded-full border border-white/10 bg-white/5 px-3 py-2">Responsive across devices</span>
+                        <span class="rounded-full border border-white/10 bg-white/5 px-3 py-2">Readable charts and action tracking</span>
+                        <span class="rounded-full border border-white/10 bg-white/5 px-3 py-2">Automated monthly reporting</span>
+                    </div>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                    <article class="rounded-2xl border border-white/10 bg-slate-900/60 p-4">
+                        <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Delivery Pulse</p>
+                        <h3 class="mt-2 text-lg font-semibold text-white">Output-aligned visibility</h3>
+                        <p class="mt-2 text-sm text-slate-300">Track completion, in-progress activities, bottlenecks, and timeline risks by output stream.</p>
+                    </article>
+                    <article class="rounded-2xl border border-white/10 bg-slate-900/60 p-4">
+                        <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Data Confidence</p>
+                        <h3 class="mt-2 text-lg font-semibold text-white">Live database-backed reporting</h3>
+                        <p class="mt-2 text-sm text-slate-300">Keep workbook imports, report generation, and operational summaries aligned with the live reporting database.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="overview-switcher-section" class="mb-6 rounded-3xl border border-white/10 bg-slate-900/70 p-4 shadow-2xl backdrop-blur sm:p-5">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <h2 class="text-lg font-semibold text-white">Dashboard Views</h2>
+                <p class="text-sm text-slate-400">Switch between program delivery metrics and donor/data operations signals.</p>
+            </div>
+            <div class="mt-4 grid gap-2 sm:inline-flex sm:rounded-2xl sm:border sm:border-white/10 sm:bg-slate-950/50 sm:p-1" role="tablist" aria-label="Dashboard tabs">
+                <button type="button" data-overview-tab="racha" class="overview-tab-btn rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white" aria-selected="true">
+                    RACHA Overview
+                </button>
+                <button type="button" data-overview-tab="donor" class="overview-tab-btn rounded-xl px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/10" aria-selected="false">
+                    Donor Overview
+                </button>
+            </div>
+        </section>
+
+        <section id="master-plan-section" class="hidden space-y-6">
+            <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.2em] text-brand-200">Master Plan Workspace</p>
+                        <h2 class="mt-2 text-2xl font-semibold text-white sm:text-3xl">Comprehensive Monthly Workplan CRUD</h2>
+                        <p class="mt-2 max-w-3xl text-sm leading-7 text-slate-300">Create, review, update, and delete master plan activities across all RACHA workbook files from a single modern mobile-compatible interface.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-slate-300">
+                        Excel-backed editing with responsive table + quick filters
+                    </div>
+                </div>
+
+                <div class="mt-5 grid gap-4 xl:grid-cols-[1.1fr_1fr_1fr_0.8fr_auto]">
+                    <div>
+                        <label for="mp-file-select" class="mb-2 block text-sm font-medium text-slate-200">Workbook file</label>
+                        <select id="mp-file-select" class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-brand-500">
+                            <option value="">Loading files...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mp-sheet-select" class="mb-2 block text-sm font-medium text-slate-200">Worksheet</label>
+                        <select id="mp-sheet-select" class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-brand-500" disabled>
+                            <option value="">Select a workbook first</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mp-search-input" class="mb-2 block text-sm font-medium text-slate-200">Search activities</label>
+                        <input id="mp-search-input" type="text" placeholder="Search by activity, status, output..." class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label for="mp-role-select" class="mb-2 block text-sm font-medium text-slate-200">Role</label>
+                        <select id="mp-role-select" class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-brand-500">
+                            <option value="viewer">Viewer</option>
+                            <option value="editor" selected>Editor</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col justify-end gap-2">
+                        <button id="mp-refresh-btn" type="button" class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/10">Refresh</button>
+                        <button id="mp-add-btn" type="button" class="inline-flex items-center justify-center rounded-2xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-500">Add Activity</button>
+                        <button id="mp-batch-save-btn" type="button" class="inline-flex items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50" disabled>Save Changes (0)</button>
+                        <button id="mp-discard-btn" type="button" class="inline-flex items-center justify-center rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-100 transition hover:bg-amber-500/20 disabled:cursor-not-allowed disabled:opacity-50" disabled>Discard Changes</button>
+                        <p id="mp-unsaved-count" class="text-center text-xs text-slate-400">No unsaved edits</p>
+                    </div>
+                </div>
+
+                <div id="mp-feedback" class="mt-4 hidden rounded-2xl border px-4 py-3 text-sm"></div>
+
+                <div id="mp-summary-cards" class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
+
+                <section class="mt-5 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-100">Column pinning</h3>
+                        <p class="text-xs text-slate-400">Pin high-priority columns to keep them visible while scrolling large sheets.</p>
+                    </div>
+                    <div id="mp-pin-controls" class="mt-3 flex flex-wrap gap-2"></div>
+                </section>
+            </section>
+
+            <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                <div class="overflow-x-auto rounded-2xl border border-white/10">
+                    <table class="min-w-full divide-y divide-white/10 text-sm" id="mp-table">
+                        <thead id="mp-table-head" class="bg-slate-950/70 text-slate-300"></thead>
+                        <tbody id="mp-table-body" class="divide-y divide-white/10 text-slate-200"></tbody>
+                    </table>
+                </div>
+
+                <div id="mp-empty-state" class="mt-4 hidden rounded-2xl border border-dashed border-white/10 bg-white/[0.03] p-6 text-center text-slate-400">
+                    No records matched your filter. Try adjusting search keywords or create a new activity.
+                </div>
+
+                <div id="mp-pagination" class="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center gap-3">
+                        <label for="mp-page-size" class="text-xs uppercase tracking-[0.2em] text-slate-400">Rows</label>
+                        <select id="mp-page-size" class="rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-brand-500">
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="200">200</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button id="mp-prev-page" type="button" class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Previous</button>
+                        <p id="mp-page-info" class="min-w-28 text-center text-sm text-slate-300">Page 1 of 1</p>
+                        <button id="mp-next-page" type="button" class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Next</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section id="overview-rachadh" data-overview-panel="racha" class="space-y-6">
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Total Activities</p>
+                    <p id="summary-total-activities" class="mt-3 text-3xl font-semibold text-white">0</p>
+                    <p id="summary-total-activities-note" class="mt-2 text-xs text-emerald-300">Loading activity totals from the live reporting store</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Completed</p>
+                    <p id="summary-completed" class="mt-3 text-3xl font-semibold text-white">0</p>
+                    <p id="summary-completed-note" class="mt-2 text-xs text-emerald-300">Completion share updates from the latest sync</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">In Progress</p>
+                    <p id="summary-in-progress" class="mt-3 text-3xl font-semibold text-white">0</p>
+                    <p id="summary-in-progress-note" class="mt-2 text-xs text-amber-300">Activities currently moving through delivery follow-up</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">At Risk</p>
+                    <p id="summary-at-risk" class="mt-3 text-3xl font-semibold text-white">0</p>
+                    <p id="summary-at-risk-note" class="mt-2 text-xs text-rose-300">Items requiring attention are highlighted after each refresh</p>
+                </article>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-2">
+                <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                    <div class="mb-4 flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-white">Monthly Performance Trend</h3>
+                        <span class="rounded-full border border-brand-500/40 bg-brand-500/10 px-3 py-1 text-xs text-brand-100">Records by workbook</span>
+                    </div>
+                    <canvas id="racha-trend-chart" class="h-64 w-full"></canvas>
+                </section>
+                <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                    <div class="mb-4 flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-white">Outputs by Status Mix</h3>
+                        <span class="rounded-full border border-cyan-500/40 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-100">Completed · In progress · At risk</span>
+                    </div>
+                    <canvas id="racha-output-chart" class="h-64 w-full"></canvas>
+                </section>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+                <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                        <h3 class="text-lg font-semibold text-white">Recent Activities & Outputs</h3>
+                        <span class="text-xs uppercase tracking-[0.2em] text-slate-400">Live operational digest</span>
+                    </div>
+                    <div class="mt-4 overflow-hidden rounded-2xl border border-white/10">
+                        <table class="min-w-full divide-y divide-white/10 text-sm">
+                            <thead class="bg-slate-950/70 text-slate-300">
+                                <tr>
+                                    <th class="px-4 py-3 text-left font-medium">Output</th>
+                                    <th class="px-4 py-3 text-left font-medium">Activity</th>
+                                    <th class="px-4 py-3 text-left font-medium">Status</th>
+                                    <th class="px-4 py-3 text-left font-medium">Timeline</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-activities-body" class="divide-y divide-white/10 text-slate-200">
+                                <tr>
+                                    <td colspan="4" class="px-4 py-6 text-center text-sm text-slate-400">Recent activity rows will populate here as soon as the dashboard finishes loading.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                    <h3 class="text-lg font-semibold text-white">Recommended Next Steps</h3>
+                    <div id="recommended-next-steps" class="mt-4 space-y-3">
+                        <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                            <p class="text-xs uppercase tracking-[0.2em] text-brand-200">Loading guidance</p>
+                            <p class="mt-2 text-sm text-slate-200">Recommended follow-up actions are being assembled from the latest activity signals.</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">Automated Report Generation Workspace</h3>
+                        <p class="mt-1 text-sm text-slate-400">Upload workbook and template to generate consolidated and ODM monthly reports.</p>
+                    </div>
+                </div>
+
+                <div class="grid gap-6 xl:grid-cols-[420px_minmax(0,1fr)]">
+                    <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-5">
+                        <form id="generator-form" class="space-y-5">
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-slate-200" for="workbook">Overall workplan workbook</label>
+                                <input id="workbook" name="workbook" type="file" accept=".xlsx,.xlsm" class="block w-full rounded-2xl border border-dashed border-slate-700 bg-slate-950/70 px-4 py-4 text-sm text-slate-300 file:mr-4 file:rounded-xl file:border-0 file:bg-brand-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-500" required>
+                            </div>
+
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-slate-200" for="template_pdf">Reference progress report template PDF <span class="text-slate-500">(optional)</span></label>
+                                <input id="template_pdf" name="template_pdf" type="file" accept=".pdf" class="block w-full rounded-2xl border border-dashed border-slate-700 bg-slate-950/70 px-4 py-4 text-sm text-slate-300 file:mr-4 file:rounded-xl file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-white/20">
+                            </div>
+
+                            <div>
+                                <label class="mb-2 block text-sm font-medium text-slate-200" for="worksheet_name">Worksheet name</label>
+                                <select id="worksheet_name" name="worksheet_name" class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 outline-none ring-0 transition focus:border-brand-500 disabled:cursor-not-allowed disabled:opacity-70" disabled>
+                                    <option value="">Upload a workbook to load its worksheets</option>
+                                </select>
+                                <p id="worksheet_help" class="mt-2 text-xs leading-6 text-slate-500">The workbook sheet list will appear here automatically after upload.</p>
+                            </div>
+
+                            <div>
+                                <span class="mb-2 block text-sm font-medium text-slate-200">Report mode</span>
+                                <div class="grid gap-3 sm:grid-cols-3">
+                                    <label class="rounded-2xl border border-slate-700 bg-slate-950/60 p-3 text-sm text-slate-200">
+                                        <input checked name="report_mode" type="radio" value="both" class="mr-2 accent-brand-500">Both
+                                    </label>
+                                    <label class="rounded-2xl border border-slate-700 bg-slate-950/60 p-3 text-sm text-slate-200">
+                                        <input name="report_mode" type="radio" value="individual" class="mr-2 accent-brand-500">Per ODM
+                                    </label>
+                                    <label class="rounded-2xl border border-slate-700 bg-slate-950/60 p-3 text-sm text-slate-200">
+                                        <input name="report_mode" type="radio" value="consolidated" class="mr-2 accent-brand-500">Overall only
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button id="submit-button" type="submit" class="inline-flex w-full items-center justify-center rounded-2xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-300">
+                                Generate dynamic report
+                            </button>
+                        </form>
+
+                        <div id="feedback" class="mt-4 hidden rounded-2xl border px-4 py-3 text-sm"></div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <section id="summary-panel" class="hidden rounded-3xl border border-white/10 bg-slate-950/40 p-5">
+                            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                                <div>
+                                    <p class="text-xs uppercase tracking-[0.2em] text-brand-200">Workbook analysis</p>
+                                    <h4 class="mt-2 text-2xl font-semibold text-white">Generated report preview</h4>
+                                    <p id="summary-caption" class="mt-2 text-sm text-slate-400"></p>
+                                </div>
+                                <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
+                                    <span class="font-semibold text-white">Template structure:</span>
+                                    <span id="template-sections"></span>
+                                </div>
+                            </div>
+                            <div id="summary-metrics" class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5"></div>
+                        </section>
+
+                        <section id="reports-panel" class="hidden rounded-3xl border border-white/10 bg-slate-950/40 p-5">
+                            <div class="flex flex-col gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                    <h4 class="text-xl font-semibold text-white">Report views</h4>
+                                    <p class="mt-1 text-sm text-slate-400">Switch between consolidated and ODM outputs.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2" id="report-tabs"></div>
+                            </div>
+                            <div id="report-content" class="mt-6"></div>
+                        </section>
+
+                        <section id="empty-panel" class="rounded-3xl border border-dashed border-white/10 bg-white/[0.03] p-8 text-center text-slate-400">
+                            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5 text-2xl">📊</div>
+                            <h4 class="mt-4 text-xl font-semibold text-white">Ready for your monthly files</h4>
+                            <p class="mx-auto mt-2 max-w-2xl text-sm leading-7 text-slate-400">Upload workplan workbook and optional PDF template. The app will generate consolidated and ODM-specific reports with export-ready formats.</p>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section id="overview-donor" data-overview-panel="donor" class="hidden space-y-6">
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Import Batches</p>
+                    <p id="data-ops-imports" class="mt-3 text-3xl font-semibold text-white">0</p>
+                    <p id="data-ops-imports-note" class="mt-2 text-xs text-slate-300">Completed workbook imports recorded in the live pipeline</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Tracked Worksheets</p>
+                    <p id="data-ops-worksheets" class="mt-3 text-3xl font-semibold text-white">0</p>
+                    <p id="data-ops-worksheets-note" class="mt-2 text-xs text-emerald-300">Worksheet selections tracked across imported workbooks</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Loaded Batches</p>
+                    <p id="data-ops-loaded" class="mt-3 text-3xl font-semibold text-white">0</p>
+                    <p id="data-ops-loaded-note" class="mt-2 text-xs text-amber-300">Successful refresh cycles counted from completed loads</p>
+                </article>
+                <article class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Last Refresh</p>
+                    <p id="data-ops-freshness" class="mt-3 text-xl font-semibold text-white">Not synced</p>
+                    <p class="mt-2 text-xs text-emerald-300">Latest completed database import timestamp</p>
+                </article>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-2">
+                <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                    <h3 class="text-lg font-semibold text-white">Output Distribution</h3>
+                    <div id="data-ops-distribution" class="mt-4 space-y-3">
+                        <div>
+                            <div class="mb-1 flex items-center justify-between text-sm"><span class="text-slate-200">Awaiting imported output mix</span><span class="text-slate-400">0%</span></div>
+                            <div class="h-2 rounded-full bg-slate-800"><div class="h-2 w-0 rounded-full bg-brand-500"></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl backdrop-blur">
+                    <h3 class="text-lg font-semibold text-white">Database Guidance</h3>
+                    <div id="data-ops-guidance" class="mt-4 space-y-3">
+                        <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                            <p class="text-xs uppercase tracking-[0.2em] text-brand-200">Live Mode</p>
+                            <p class="mt-2 text-sm text-slate-200">Import a workbook to begin generating donor/data operations guidance from the live reporting store.</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-10 border-t border-white/10 bg-slate-950/80 backdrop-blur">
+        <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+            <section>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-200">RACHA Dashboard</h3>
+                <p class="mt-3 text-sm leading-7 text-slate-400">Unified home dashboard for planning, budgeting, reporting, donor engagement, and action tracking.</p>
+            </section>
+            <section>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-200">Quick Links</h3>
+                <ul class="mt-3 space-y-2 text-sm text-slate-300">
+                    <li><a href="#" class="transition hover:text-white">Master Plan</a></li>
+                    <li><a href="#" class="transition hover:text-white">Budgeting</a></li>
+                    <li><a href="#" class="transition hover:text-white">ODM Monthly Report</a></li>
+                    <li><a href="#" class="transition hover:text-white">Donor Report</a></li>
+                </ul>
+            </section>
+            <section>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-200">Support</h3>
+                <ul class="mt-3 space-y-2 text-sm text-slate-300">
+                    <li>Help Center</li>
+                    <li>Data Quality Desk</li>
+                    <li>Compliance Office</li>
+                    <li>System Status: <span class="text-emerald-300">Operational</span></li>
+                </ul>
+            </section>
+            <section>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-200">Contact</h3>
+                <ul class="mt-3 space-y-2 text-sm text-slate-300">
+                    <li>Email: reporting@racha.local</li>
+                    <li>Hotline: +000 123 4567</li>
+                    <li>Hours: Mon-Fri, 08:00-18:00</li>
+                    <li>Location: Program Operations HQ</li>
+                </ul>
+            </section>
+        </div>
+        <div class="border-t border-white/10">
+            <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+                <p>© 2026 RACHA Monthly Progress Reporting Suite. All rights reserved.</p>
+                <p>Built for modern, mobile-compatible program management and donor accountability.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="mp-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/80 p-3 sm:items-center sm:p-6">
+        <div class="w-full max-w-5xl rounded-3xl border border-white/10 bg-slate-900 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6">
+                <h3 id="mp-modal-title" class="text-lg font-semibold text-white">Add Master Plan Activity</h3>
+                <button id="mp-close-modal" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/10">✕</button>
+            </div>
+            <form id="mp-form" class="max-h-[72vh] overflow-y-auto px-5 py-5 sm:px-6">
+                <div id="mp-form-fields" class="grid gap-4 sm:grid-cols-2"></div>
+                <div class="mt-6 flex flex-col gap-2 border-t border-white/10 pt-4 sm:flex-row sm:justify-end">
+                    <button id="mp-cancel-btn" type="button" class="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10">Cancel</button>
+                    <button id="mp-save-btn" type="submit" class="inline-flex items-center justify-center rounded-2xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-500">Save Activity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

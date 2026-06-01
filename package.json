@@ -1,0 +1,11 @@
+{
+  "name": "monthly-progress-report",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./static/css/src.css -o ./static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./static/css/src.css -o ./static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

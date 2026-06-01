@@ -1,0 +1,121 @@
+# ------------------------------
+# Environment & secrets
+# ------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------
+# Python virtual environments
+# ------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# ------------------------------
+# Python bytecode & caches
+# ------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ------------------------------
+# Python tooling caches
+# ------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.hypothesis/
+.tox/
+.nox/
+
+# ------------------------------
+# Coverage & test output
+# ------------------------------
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ------------------------------
+# Build, packaging & release artifacts
+# ------------------------------
+build/
+dist/
+site/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ------------------------------
+# Logs & runtime files
+# ------------------------------
+*.log
+*.out
+*.err
+*.pid
+*.pid.lock
+
+# ------------------------------
+# Local databases / app state
+# ------------------------------
+*.sqlite
+*.sqlite3
+instance/
+.flaskenv.local
+
+# ------------------------------
+# Node / frontend dependencies
+# ------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------
+# Editors / IDEs
+# ------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+*.code-workspace
+
+# ------------------------------
+# Operating system files
+# ------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ------------------------------
+# Temporary / backup files
+# ------------------------------
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*.swo
+~$*
+
+# ------------------------------
+# Generated exports and ad-hoc local artifacts
+# ------------------------------
+generated/
+exports/
+uploads/
+tmp/
+
+# Temporary helper/debug scripts created during local investigation
+_tmp_*.py
+
+# ------------------------------
+# Keep tracked project assets
+# ------------------------------
+!static/css/app.css
+!resources/
